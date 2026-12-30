@@ -1,0 +1,5 @@
+# Replace [dominio.com] with the live production domain before launch.
+User-agent: *
+Allow: /
+
+Sitemap: https://[dominio.com]/sitemap.xml

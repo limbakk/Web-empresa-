@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es-ES" data-theme="carbon" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        var valid = {carbon: '#060709', midnight: '#050b16', ivory: '#f5f1e8', forest: '#06110d', burgundy: '#12060b'};
+        try {
+          var t = localStorage.getItem('agency-theme');
+          if (t && valid[t]) {
+            var root = document.documentElement;
+            root.setAttribute('data-theme', t);
+            if (t === 'ivory') root.classList.remove('dark');
+            else root.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[Nombre de la Agencia] — Webs, Apps, Mantenimiento y SEO</title>
+    <meta
+      name="description"
+      content="Agencia digital independiente. Webs profesionales para empresas, aplicaciones a medida, mantenimiento web y servicios de SEO y AEO con trato directo."
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="[Nombre de la Agencia]" />
+    <link rel="canonical" href="https://[dominio.com]/" />
+    <link rel="alternate" hreflang="es-ES" href="https://[dominio.com]/" />
+    <link rel="alternate" hreflang="en" href="https://[dominio.com]/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://[dominio.com]/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="[Nombre de la Agencia]" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="https://[dominio.com]/" />
+    <meta
+      property="og:title"
+      content="[Nombre de la Agencia] — Webs, Apps, Mantenimiento y SEO"
+    />
+    <meta
+      property="og:description"
+      content="Agencia digital independiente. Webs profesionales para empresas, aplicaciones a medida, mantenimiento web y servicios de SEO y AEO con trato directo."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="[Nombre de la Agencia] — Webs, Apps, Mantenimiento y SEO"
+    />
+    <meta
+      name="twitter:description"
+      content="Agencia digital independiente. Webs profesionales para empresas, aplicaciones a medida, mantenimiento web y servicios de SEO y AEO con trato directo."
+    />
+    <meta name="theme-color" content="#060709" />
+    <script id="structured-data-ld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://[dominio.com]/#website",
+            "url": "https://[dominio.com]/",
+            "name": "[Nombre de la Agencia]",
+            "inLanguage": "es-ES",
+            "publisher": {
+              "@id": "https://[dominio.com]/#organization"
+            }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://[dominio.com]/#organization",
+            "name": "[Nombre de la Agencia]",
+            "url": "https://[dominio.com]/",
+            "description": "Agencia digital independiente especializada en webs profesionales para empresas, soluciones y aplicaciones digitales a medida, mantenimiento y mejora web, y servicios de SEO y AEO.",
+            "knowsAbout": [
+              "Desarrollo de sitios web para empresas",
+              "Soluciones y aplicaciones digitales a medida",
+              "Mantenimiento y mejora continua de sitios web",
+              "SEO técnico y de contenidos",
+              "AEO (optimización para motores de respuesta)"
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Servicios digitales",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Webs profesionales para empresas",
+                    "description": "Diseño y desarrollo de sitios web corporativos claros, rápidos, accesibles y adaptados a cualquier dispositivo."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Soluciones y aplicaciones digitales a medida",
+                    "description": "Desarrollo de aplicaciones web, portales internos y herramientas digitales diseñadas en torno a los procesos reales de cada negocio."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Mantenimiento y mejora web",
+                    "description": "Soporte técnico continuo, actualizaciones, corrección de incidencias y mejoras evolutivas de rendimiento, accesibilidad y usabilidad."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Servicios de SEO y AEO",
+                    "description": "Optimización técnica, estructura semántica, datos estructurados y contenidos claros para buscadores y motores de respuesta con IA."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://[dominio.com]/#webpage",
+            "url": "https://[dominio.com]/",
+            "name": "[Nombre de la Agencia] — Webs, Apps, Mantenimiento y SEO",
+            "description": "Agencia digital independiente. Webs profesionales para empresas, aplicaciones a medida, mantenimiento web y servicios de SEO y AEO con trato directo.",
+            "inLanguage": "es-ES",
+            "isPartOf": {
+              "@id": "https://[dominio.com]/#website"
+            },
+            "about": {
+              "@id": "https://[dominio.com]/#organization"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-canvas text-ink antialiased selection:bg-accent/30 selection:text-ink">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

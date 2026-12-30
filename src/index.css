@@ -1,0 +1,797 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Centralized 5-Theme Design Token Layer
+   Default: carbon (Carbon Cinematic)
+   ========================================================================== */
+
+:root,
+[data-theme="carbon"] {
+  color-scheme: dark;
+
+  --theme-canvas: #060709;
+  --theme-canvas-soft: #090a0d;
+  --theme-surface: #0e1015;
+  --theme-surface-elevated: #13161d;
+
+  --theme-ink: #f4f2ed;
+  --theme-ink-soft: #d3d1cc;
+  --theme-ink-muted: #a8a6a1;
+  --theme-ink-quiet: #8c8a85;
+
+  --theme-accent: #4d8dff;
+  --theme-accent-hover: #70a3ff;
+  --theme-accent-secondary: #8b6bff;
+  --theme-accent-contrast: #060709;
+  --theme-note: #f5c98b;
+  --theme-danger: #ffb4a2;
+  --theme-code-ink: #d9e2ff;
+
+  --theme-cta-bg: #f4f2ed;
+  --theme-cta-text: #060709;
+  --theme-cta-hover: #ffffff;
+
+  --theme-hairline: rgba(244, 242, 237, 0.085);
+  --theme-hairline-strong: rgba(244, 242, 237, 0.16);
+  --theme-grain: rgba(244, 242, 237, 0.03);
+  --theme-scroll-thumb: rgba(244, 242, 237, 0.14);
+  --theme-scroll-thumb-hover: rgba(244, 242, 237, 0.24);
+
+  --theme-media-frame: #090a0d;
+  --theme-media-border: rgba(244, 242, 237, 0.1);
+  --theme-media-pad: 0px;
+
+  --theme-tone-web-from: #14110f;
+  --theme-tone-web-via: #0b0a0d;
+  --theme-tone-app-from: #13101d;
+  --theme-tone-app-via: #0b0c12;
+  --theme-tone-maint-from: #0d141d;
+  --theme-tone-maint-via: #0a0c11;
+  --theme-tone-seo-from: #0e1222;
+  --theme-tone-seo-via: #0f0d1b;
+}
+
+[data-theme="midnight"] {
+  color-scheme: dark;
+
+  --theme-canvas: #050b16;
+  --theme-canvas-soft: #081120;
+  --theme-surface: #0d192b;
+  --theme-surface-elevated: #132238;
+
+  --theme-ink: #eef3f9;
+  --theme-ink-soft: #ced9e6;
+  --theme-ink-muted: #9fb0c4;
+  --theme-ink-quiet: #8398b1;
+
+  --theme-accent: #5ac8e8;
+  --theme-accent-hover: #80d7f0;
+  --theme-accent-secondary: #7da2c8;
+  --theme-accent-contrast: #050b16;
+  --theme-note: #e0cb9f;
+  --theme-danger: #ffb4a2;
+  --theme-code-ink: #d6eaf8;
+
+  --theme-cta-bg: #eef3f9;
+  --theme-cta-text: #050b16;
+  --theme-cta-hover: #ffffff;
+
+  --theme-hairline: rgba(238, 243, 249, 0.1);
+  --theme-hairline-strong: rgba(238, 243, 249, 0.19);
+  --theme-grain: rgba(238, 243, 249, 0.028);
+  --theme-scroll-thumb: rgba(238, 243, 249, 0.16);
+  --theme-scroll-thumb-hover: rgba(238, 243, 249, 0.28);
+
+  --theme-media-frame: #081120;
+  --theme-media-border: rgba(238, 243, 249, 0.11);
+  --theme-media-pad: 0px;
+
+  --theme-tone-web-from: #111b2b;
+  --theme-tone-web-via: #091322;
+  --theme-tone-app-from: #0f1f33;
+  --theme-tone-app-via: #081322;
+  --theme-tone-maint-from: #0c1f2e;
+  --theme-tone-maint-via: #07121f;
+  --theme-tone-seo-from: #102038;
+  --theme-tone-seo-via: #091426;
+}
+
+[data-theme="ivory"] {
+  color-scheme: light;
+
+  --theme-canvas: #f5f1e8;
+  --theme-canvas-soft: #efe9dc;
+  --theme-surface: #e8e1d3;
+  --theme-surface-elevated: #dfd7c6;
+
+  --theme-ink: #1c1b18;
+  --theme-ink-soft: #3b3831;
+  --theme-ink-muted: #565147;
+  --theme-ink-quiet: #635e53;
+
+  --theme-accent: #6a542d;
+  --theme-accent-hover: #534121;
+  --theme-accent-secondary: #8c774e;
+  --theme-accent-contrast: #f5f1e8;
+  --theme-note: #7a5114;
+  --theme-danger: #9a2c1d;
+  --theme-code-ink: #25344f;
+
+  --theme-cta-bg: #1c1b18;
+  --theme-cta-text: #f5f1e8;
+  --theme-cta-hover: #333029;
+
+  --theme-hairline: rgba(28, 27, 24, 0.12);
+  --theme-hairline-strong: rgba(28, 27, 24, 0.22);
+  --theme-grain: rgba(28, 27, 24, 0.025);
+  --theme-scroll-thumb: rgba(28, 27, 24, 0.18);
+  --theme-scroll-thumb-hover: rgba(28, 27, 24, 0.3);
+
+  /* Subtle warm-paper mat around original dark-toned visuals */
+  --theme-media-frame: #ebe4d6;
+  --theme-media-border: rgba(106, 84, 45, 0.24);
+  --theme-media-pad: 0.5rem;
+
+  --theme-tone-web-from: #eae2d3;
+  --theme-tone-web-via: #e4dbca;
+  --theme-tone-app-from: #e7e1d6;
+  --theme-tone-app-via: #dfd8ca;
+  --theme-tone-maint-from: #e4e1d8;
+  --theme-tone-maint-via: #dcd7cb;
+  --theme-tone-seo-from: #e6dfd2;
+  --theme-tone-seo-via: #ded6c7;
+}
+
+[data-theme="forest"] {
+  color-scheme: dark;
+
+  --theme-canvas: #06110d;
+  --theme-canvas-soft: #0a1813;
+  --theme-surface: #0f211b;
+  --theme-surface-elevated: #152c24;
+
+  --theme-ink: #f2f1ec;
+  --theme-ink-soft: #d1d7d1;
+  --theme-ink-muted: #a3b5ac;
+  --theme-ink-quiet: #899f95;
+
+  --theme-accent: #84b59a;
+  --theme-accent-hover: #a0cab3;
+  --theme-accent-secondary: #628c76;
+  --theme-accent-contrast: #06110d;
+  --theme-note: #dec89a;
+  --theme-danger: #ffb4a2;
+  --theme-code-ink: #d4e8dc;
+
+  --theme-cta-bg: #f2f1ec;
+  --theme-cta-text: #06110d;
+  --theme-cta-hover: #ffffff;
+
+  --theme-hairline: rgba(242, 241, 236, 0.1);
+  --theme-hairline-strong: rgba(242, 241, 236, 0.19);
+  --theme-grain: rgba(242, 241, 236, 0.028);
+  --theme-scroll-thumb: rgba(242, 241, 236, 0.16);
+  --theme-scroll-thumb-hover: rgba(242, 241, 236, 0.28);
+
+  --theme-media-frame: #0a1813;
+  --theme-media-border: rgba(242, 241, 236, 0.11);
+  --theme-media-pad: 0px;
+
+  --theme-tone-web-from: #14221c;
+  --theme-tone-web-via: #0b1813;
+  --theme-tone-app-from: #12241f;
+  --theme-tone-app-via: #091713;
+  --theme-tone-maint-from: #0f221e;
+  --theme-tone-maint-via: #081512;
+  --theme-tone-seo-from: #13251d;
+  --theme-tone-seo-via: #0a1812;
+}
+
+[data-theme="burgundy"] {
+  color-scheme: dark;
+
+  --theme-canvas: #12060b;
+  --theme-canvas-soft: #190910;
+  --theme-surface: #231018;
+  --theme-surface-elevated: #2e1520;
+
+  --theme-ink: #f6eff2;
+  --theme-ink-soft: #ddcbd2;
+  --theme-ink-muted: #c1abb3;
+  --theme-ink-quiet: #aa929b;
+
+  --theme-accent: #d49aa8;
+  --theme-accent-hover: #e3b4bf;
+  --theme-accent-secondary: #c98a63;
+  --theme-accent-contrast: #12060b;
+  --theme-note: #e3b892;
+  --theme-danger: #ffb8a8;
+  --theme-code-ink: #f0dae2;
+
+  --theme-cta-bg: #f6eff2;
+  --theme-cta-text: #12060b;
+  --theme-cta-hover: #ffffff;
+
+  --theme-hairline: rgba(246, 239, 242, 0.11);
+  --theme-hairline-strong: rgba(246, 239, 242, 0.21);
+  --theme-grain: rgba(246, 239, 242, 0.028);
+  --theme-scroll-thumb: rgba(246, 239, 242, 0.17);
+  --theme-scroll-thumb-hover: rgba(246, 239, 242, 0.29);
+
+  --theme-media-frame: #190910;
+  --theme-media-border: rgba(246, 239, 242, 0.12);
+  --theme-media-pad: 0px;
+
+  --theme-tone-web-from: #2b141c;
+  --theme-tone-web-via: #190b11;
+  --theme-tone-app-from: #291322;
+  --theme-tone-app-via: #180a14;
+  --theme-tone-maint-from: #24131c;
+  --theme-tone-maint-via: #160a10;
+  --theme-tone-seo-from: #2c161e;
+  --theme-tone-seo-via: #1a0c12;
+}
+
+@theme inline {
+  --font-display: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  --color-canvas: var(--theme-canvas);
+  --color-canvas-soft: var(--theme-canvas-soft);
+  --color-surface: var(--theme-surface);
+  --color-surface-elevated: var(--theme-surface-elevated);
+
+  --color-ink: var(--theme-ink);
+  --color-ink-soft: var(--theme-ink-soft);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-ink-quiet: var(--theme-ink-quiet);
+
+  --color-accent: var(--theme-accent);
+  --color-accent-hover: var(--theme-accent-hover);
+  --color-accent-secondary: var(--theme-accent-secondary);
+  --color-accent-contrast: var(--theme-accent-contrast);
+  --color-note: var(--theme-note);
+  --color-danger: var(--theme-danger);
+  --color-code-ink: var(--theme-code-ink);
+
+  --color-cta-bg: var(--theme-cta-bg);
+  --color-cta-text: var(--theme-cta-text);
+  --color-cta-hover: var(--theme-cta-hover);
+
+  --color-media-frame: var(--theme-media-frame);
+  --color-media-border: var(--theme-media-border);
+}
+
+@layer base {
+  html {
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
+    font-family: var(--font-body);
+    overflow-x: clip;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scrollbar-gutter: stable;
+    }
+  }
+
+  body {
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--theme-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle hairline separator */
+.hairline {
+  border-color: var(--theme-hairline);
+}
+
+.hairline-strong {
+  border-color: var(--theme-hairline-strong);
+}
+
+/* Theme-aware media framing (adds warm-paper mat automatically in Editorial Ivory) */
+.media-paper-frame {
+  background-color: var(--theme-media-frame);
+  border-color: var(--theme-media-border);
+  padding: var(--theme-media-pad);
+}
+
+.media-paper-frame > img {
+  border-radius: 1px;
+}
+
+/* Theme-aware project media fallback gradients */
+.tone-websites {
+  background-image: linear-gradient(to bottom right, var(--theme-tone-web-from), var(--theme-tone-web-via), var(--theme-canvas));
+}
+.tone-applications {
+  background-image: linear-gradient(to bottom right, var(--theme-tone-app-from), var(--theme-tone-app-via), var(--theme-canvas));
+}
+.tone-maintenance {
+  background-image: linear-gradient(to bottom right, var(--theme-tone-maint-from), var(--theme-tone-maint-via), var(--theme-canvas));
+}
+.tone-seo {
+  background-image: linear-gradient(to bottom right, var(--theme-tone-seo-from), var(--theme-tone-seo-via), var(--theme-canvas));
+}
+
+/* Hide horizontal scrollbar cleanly on mobile swipeable tab strips */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle ambient atmospheric gradient drift */
+@keyframes ambientDrift {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(3%, 2.5%, 0) scale(1.06);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+    opacity: 0.72;
+  }
+}
+
+@keyframes ambientDriftSecondary {
+  0% {
+    transform: translate3d(3%, 1.5%, 0) scale(1.02);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-2.5%, -2.5%, 0) scale(0.98);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(3%, 1.5%, 0) scale(1.02);
+    opacity: 0.55;
+  }
+}
+
+.ambient-drift-a {
+  animation: ambientDrift 22s ease-in-out infinite;
+}
+
+.ambient-drift-b {
+  animation: ambientDriftSecondary 28s ease-in-out infinite;
+}
+
+/* Tactile fine grain overlay using CSS radial noise */
+.cinema-grain {
+  background-image: radial-gradient(var(--theme-grain) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Smooth GPU-composited scroll reveals (release compositor layer once visible) */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+.reveal-item.is-instant {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: none;
+  will-change: auto;
+}
+
+/* ==========================================================================
+   Theme-Native Ambient Atmospheric Lighting (adapts cleanly to all 5 themes)
+   ========================================================================== */
+
+.ambient-glow-primary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--theme-accent) 16%, transparent) 0%,
+    color-mix(in srgb, var(--theme-accent) 11%, transparent) 22%,
+    color-mix(in srgb, var(--theme-accent) 5.5%, transparent) 42%,
+    color-mix(in srgb, var(--theme-accent) 2%, transparent) 60%,
+    transparent 76%
+  );
+}
+
+.ambient-glow-secondary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--theme-accent-secondary) 14%, transparent) 0%,
+    color-mix(in srgb, var(--theme-accent-secondary) 9%, transparent) 24%,
+    color-mix(in srgb, var(--theme-accent-secondary) 4.2%, transparent) 45%,
+    color-mix(in srgb, var(--theme-accent-secondary) 1.5%, transparent) 62%,
+    transparent 78%
+  );
+}
+
+.ambient-glow-header {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    color-mix(in srgb, var(--theme-accent) 13%, transparent) 0%,
+    color-mix(in srgb, var(--theme-accent-secondary) 7.5%, transparent) 28%,
+    color-mix(in srgb, var(--theme-accent-secondary) 3.2%, transparent) 50%,
+    color-mix(in srgb, var(--theme-accent) 1%, transparent) 66%,
+    transparent 80%
+  );
+}
+
+.ambient-glow-cta {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    color-mix(in srgb, var(--theme-accent) 12%, transparent) 0%,
+    color-mix(in srgb, var(--theme-accent-secondary) 7%, transparent) 28%,
+    color-mix(in srgb, var(--theme-accent-secondary) 2.8%, transparent) 50%,
+    color-mix(in srgb, var(--theme-accent) 0.8%, transparent) 66%,
+    transparent 78%
+  );
+}
+
+[data-theme="ivory"] .ambient-glow-primary,
+[data-theme="ivory"] .ambient-glow-secondary,
+[data-theme="ivory"] .ambient-glow-header,
+[data-theme="ivory"] .ambient-glow-cta {
+  opacity: 0.48;
+}
+
+/* ==========================================================================
+   Restrained Living-Interface Depth & Tactile Micro-Interactions
+   ========================================================================== */
+
+.living-surface {
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--theme-ink) 6%, transparent);
+  transition:
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.living-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--px, 50%) var(--py, 50%),
+    color-mix(in srgb, var(--theme-accent) 11%, transparent) 0%,
+    transparent 65%
+  );
+  transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .living-surface:hover {
+    border-color: var(--theme-hairline-strong);
+    background-color: color-mix(in srgb, var(--theme-surface-elevated) 42%, var(--theme-surface));
+  }
+
+  .living-surface[data-pointer-active="true"]::before {
+    opacity: 1;
+  }
+
+  [data-theme="ivory"] .living-surface::before {
+    background: radial-gradient(
+      360px circle at var(--px, 50%) var(--py, 50%),
+      color-mix(in srgb, var(--theme-accent) 8%, transparent) 0%,
+      transparent 65%
+    );
+  }
+}
+
+.living-row {
+  transition:
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .living-row:hover {
+    background-color: color-mix(in srgb, var(--theme-surface) 60%, transparent);
+    border-color: var(--theme-hairline-strong);
+  }
+}
+
+.living-btn {
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.living-btn:active {
+  transform: scale(0.985);
+}
+
+/* Scrollbar subtlety */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--theme-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--theme-scroll-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-scroll-thumb-hover);
+}
+
+/* ==========================================================================
+   Reusable Cinematic Scene Language (theme-native, zero hex literals)
+   ========================================================================== */
+
+/* Luminous tapered chapter horizon divider */
+.scene-horizon {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--theme-hairline) 18%,
+    color-mix(in srgb, var(--theme-accent) 42%, var(--theme-hairline-strong)) 50%,
+    var(--theme-hairline) 82%,
+    transparent 100%
+  );
+}
+
+/* Choreographed GPU-only hero arrival */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  animation: heroEnter 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-delay-1 {
+  animation-delay: 40ms;
+}
+.hero-delay-2 {
+  animation-delay: 120ms;
+}
+.hero-delay-3 {
+  animation-delay: 210ms;
+}
+.hero-delay-4 {
+  animation-delay: 300ms;
+}
+
+/* Quiet breathing vertical scroll cue */
+@keyframes scrollCueDrift {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(0, 200%, 0);
+    opacity: 0;
+  }
+}
+
+.scroll-cue-line {
+  animation: scrollCueDrift 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Interactive SVG aperture layer transitions */
+.aperture-layer {
+  transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Editorial capability ledger row with luminous trace */
+.ledger-row {
+  transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ledger-trace {
+  background: linear-gradient(
+    90deg,
+    var(--theme-accent) 0%,
+    var(--theme-accent-secondary) 55%,
+    transparent 100%
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition:
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ledger-row[data-active="true"] .ledger-trace,
+.ledger-row:focus-within .ledger-trace {
+  transform: scaleX(1);
+  opacity: 0.9;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ledger-row:hover {
+    background-color: color-mix(in srgb, var(--theme-surface) 44%, transparent);
+  }
+
+  .ledger-row:hover .ledger-trace {
+    transform: scaleX(1);
+    opacity: 0.95;
+  }
+}
+
+/* Architectural open pricing plane with subtle top light edge */
+.pricing-plate::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--theme-accent) 45%,
+    var(--theme-accent-secondary) 75%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: scaleX(0.35);
+  transition:
+    opacity 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pricing-plate:hover::after {
+    opacity: 0.95;
+    transform: scaleX(1);
+  }
+}
+
+/* Honest refined typographic plate for incomplete portfolio items without screenshots */
+.typographic-plate {
+  background-color: color-mix(in srgb, var(--theme-surface) 78%, transparent);
+  background-image:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--theme-accent) 6%, transparent) 0%,
+      transparent 48%,
+      color-mix(in srgb, var(--theme-accent-secondary) 5%, transparent) 100%
+    ),
+    radial-gradient(var(--theme-grain) 1px, transparent 0);
+  background-size: 100% 100%, 20px 20px;
+}
+
+[data-theme="ivory"] .typographic-plate {
+  background-color: color-mix(in srgb, var(--theme-surface) 88%, var(--theme-canvas));
+}
+
+/* ==========================================================================
+   Desktop Header Surface Stability (>=1024px)
+   - Solid var(--theme-canvas) fallback ensures the header never flashes or
+     becomes fully transparent during scrolling, route swaps, theme changes,
+     or GPU repaints across all 5 themes.
+   - Upgrades to an sRGB color-mix semi-transparent tint with backdrop blur
+     when supported, isolated on its own compositing layer.
+   - Mobile (<1024px) header styles and hide/reveal behavior are untouched.
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+  .site-header-stable {
+    background-color: var(--theme-canvas);
+    background-clip: padding-box;
+    isolation: isolate;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    transition-property: border-color;
+  }
+
+  @supports (color: color-mix(in srgb, white, black)) {
+    .site-header-stable {
+      background-color: color-mix(in srgb, var(--theme-canvas) 91%, transparent);
+    }
+
+    .site-header-stable[data-scrolled="true"] {
+      background-color: color-mix(in srgb, var(--theme-canvas) 95%, transparent);
+    }
+  }
+
+  .site-header-stable {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+
+/* ==========================================================================
+   Immediate Route Navigation
+   - Desktop and mobile: direct, synchronous route swaps with zero entrance
+     or exit animation, zero SVG filter, and zero overlay.
+   ========================================================================== */
+
+/* Respect reduced motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .ambient-drift-a,
+  .ambient-drift-b,
+  .scroll-cue-line {
+    animation: none !important;
+  }
+
+  .hero-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .aperture-layer,
+  .ledger-trace,
+  .pricing-plate::after,
+  .site-header-stable {
+    transition: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .living-surface::before {
+    display: none !important;
+  }
+
+  .living-btn:active {
+    transform: none !important;
+  }
+}
